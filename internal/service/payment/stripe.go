@@ -7,10 +7,10 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/stripe/stripe-go/v81"
-	portalsession "github.com/stripe/stripe-go/v81/billingportal/session"
-	checkoutsession "github.com/stripe/stripe-go/v81/checkout/session"
-	"github.com/stripe/stripe-go/v81/webhook"
+	"github.com/stripe/stripe-go/v85"
+	portalsession "github.com/stripe/stripe-go/v85/billingportal/session"
+	checkoutsession "github.com/stripe/stripe-go/v85/checkout/session"
+	"github.com/stripe/stripe-go/v85/webhook"
 	"github.com/templui/goilerplate/internal/config"
 	"github.com/templui/goilerplate/internal/model"
 	"github.com/templui/goilerplate/internal/service"
@@ -68,6 +68,9 @@ func (s *StripeProvider) CreateCheckoutURL(userID, planID, interval, customerEma
 			"plan_id":         planID,
 		},
 		AllowPromotionCodes: stripe.Bool(true),
+		ManagedPayments: &stripe.CheckoutSessionManagedPaymentsParams{
+			Enabled: stripe.Bool(true),
+		},
 	}
 
 	sess, err := checkoutsession.New(params)
