@@ -28,13 +28,13 @@ type Storage interface {
 }
 
 // S3Storage implements FileStorage for S3-compatible storage
-// Works with AWS S3, MinIO, DigitalOcean Spaces, Cloudflare R2, etc.
+// Works with AWS S3, Cloudflare R2, DigitalOcean Spaces, Backblaze B2, etc.
 type S3Storage struct {
 	client               *s3.Client
 	presignClient        *s3.PresignClient
 	bucket               string
 	region               string
-	endpoint             string        // Optional: for custom endpoints (MinIO, DO Spaces, etc.)
+	endpoint             string        // Optional: for custom endpoints (R2, DO Spaces, etc.)
 	publicURL            string        // Base URL for generating URLs
 	presignExpiryPublic  time.Duration // Expiry for public files (7 days default)
 	presignExpiryPrivate time.Duration // Expiry for private files (1 hour default)
@@ -52,9 +52,8 @@ type S3Config struct {
 }
 
 // New creates an S3-compatible storage instance from app config
-// Supports: AWS S3, MinIO, DigitalOcean Spaces, Cloudflare R2, Backblaze B2, etc.
-// For development: Use MinIO (see docker-compose.yml)
-// For production: Use any S3-compatible cloud provider
+// Supports: Cloudflare R2 (recommended), AWS S3, DigitalOcean Spaces, Backblaze B2, etc.
+// Use separate buckets for dev and prod.
 func New(c *cfg.Config) (Storage, error) {
 	slog.Info("initializing S3 storage",
 		"bucket", c.S3Bucket,
@@ -96,7 +95,7 @@ func NewS3Storage(cfg S3Config) (*S3Storage, error) {
 	if cfg.Endpoint != "" {
 		client = s3.NewFromConfig(awsCfg, func(o *s3.Options) {
 			o.BaseEndpoint = aws.String(cfg.Endpoint)
-			o.UsePathStyle = true // Required for MinIO and some S3-compatible services
+			o.UsePathStyle = true // Required for some S3-compatible services
 		})
 	} else {
 		client = s3.NewFromConfig(awsCfg)
@@ -107,7 +106,7 @@ func NewS3Storage(cfg S3Config) (*S3Storage, error) {
 		// Standard AWS S3 URL
 		publicURL = fmt.Sprintf("https://%s.s3.%s.amazonaws.com", cfg.Bucket, cfg.Region)
 	} else {
-		// Custom endpoint (MinIO, DO Spaces, etc.)
+		// Custom endpoint (R2, DO Spaces, etc.)
 		publicURL = strings.TrimSuffix(cfg.Endpoint, "/") + "/" + cfg.Bucket
 	}
 

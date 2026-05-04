@@ -70,12 +70,12 @@ type Config struct {
 	// Observability (optional)
 	SentryDSN string
 
-	// Storage (S3-compatible: MinIO, AWS S3, Cloudflare R2, DigitalOcean Spaces, etc.)
+	// Storage (S3-compatible: Cloudflare R2, AWS S3, DigitalOcean Spaces, Backblaze B2, etc.)
 	S3Region               string
 	S3Bucket               string
 	S3AccessKey            string
 	S3SecretKey            string
-	S3Endpoint             string        // Optional: for S3-compatible services (MinIO, DO Spaces, R2, etc.)
+	S3Endpoint             string        // Optional: for non-AWS providers (R2, DO Spaces, B2, etc.)
 	S3PresignExpiryPublic  time.Duration // Expiry for public files (avatars, profile pics) - default: 7 days
 	S3PresignExpiryPrivate time.Duration // Expiry for private files (documents, uploads) - default: 1 hour
 }

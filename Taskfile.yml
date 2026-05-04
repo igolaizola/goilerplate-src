@@ -22,14 +22,4 @@ tasks:
   dev:
     desc: Start development server with hot reload
     cmds:
-      - echo "Starting services (MinIO, PostgreSQL if enabled)..."
-      - docker compose up -d
-      - sleep 2
-      - echo "Starting app..."
       - task --parallel tailwind templ
-
-  # Stop all services
-  down:
-    desc: Stop all services
-    cmds:
-      - docker compose down

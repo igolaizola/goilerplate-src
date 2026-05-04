@@ -186,10 +186,10 @@ func SecurityHeaders(next http.Handler) http.Handler {
 		//   5. Use Content-Security-Policy-Report-Only first to test without blocking
 
 		// Build img-src directive dynamically with S3 endpoint if configured
-		// This allows loading images from S3-compatible storage (MinIO, AWS S3, CloudFlare R2, DO Spaces, etc.)
+		// Allows loading images from S3-compatible storage (Cloudflare R2, AWS S3, DO Spaces, etc.)
 		imgSrc := "img-src 'self' data: https:"
 		if cfg != nil && cfg.S3Endpoint != "" {
-			// Add S3 endpoint to whitelist (e.g., http://localhost:9000 for MinIO dev)
+			// Add custom S3 endpoint to whitelist (e.g. R2 endpoint URL)
 			imgSrc += " " + cfg.S3Endpoint
 		}
 
