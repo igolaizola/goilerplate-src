@@ -1,0 +1,103 @@
+package gallery
+
+import (
+	"github.com/templui/templui/components/aspectratio"
+	"github.com/templui/templui/components/carousel"
+)
+
+templ Gallery003() {
+	<div class="h-fit">
+		<section class="max-w-5xl mx-auto p-6 md:p-10">
+			@Gallery003Header()
+			@Gallery003Carousel()
+		</section>
+	</div>
+}
+
+templ Gallery003Header() {
+	<div class="text-center mb-12">
+		<h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-4">
+			Featured <span class="text-primary">Gallery</span>
+		</h2>
+		<p class="text-lg text-muted-foreground max-w-2xl mx-auto">
+			Swipe through our curated collection
+		</p>
+	</div>
+}
+
+templ Gallery003Carousel() {
+	@carousel.Carousel(carousel.Props{
+		Autoplay: true,
+		Interval: 5000,
+		Loop:     true,
+		Class:    "rounded-xl overflow-hidden shadow-lg",
+	}) {
+		@carousel.Content() {
+			@carousel.Item() {
+				@Gallery003ImageSlide("/assets/img/placeholder.svg", "Mountain Landscape")
+				<div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-black/40 text-white p-8">
+					<h3 class="text-2xl md:text-3xl font-bold mb-2">Mountain Landscape</h3>
+					<p class="text-lg opacity-90">Breathtaking mountain views</p>
+					<div class="mt-3">
+						<span class="inline-flex items-center text-sm font-medium text-primary">
+							Explore →
+						</span>
+					</div>
+				</div>
+			}
+			@carousel.Item() {
+				@Gallery003ImageSlide("/assets/img/placeholder.svg", "Ocean Sunset")
+				<div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-black/40 text-white p-8">
+					<h3 class="text-2xl md:text-3xl font-bold mb-2">Ocean Sunset</h3>
+					<p class="text-lg opacity-90">Peaceful ocean scenery</p>
+					<div class="mt-3">
+						<span class="inline-flex items-center text-sm font-medium text-primary">
+							Explore →
+						</span>
+					</div>
+				</div>
+			}
+			@carousel.Item() {
+				@Gallery003ImageSlide("/assets/img/placeholder.svg", "Alpine Vista")
+				<div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-black/40 text-white p-8">
+					<h3 class="text-2xl md:text-3xl font-bold mb-2">Alpine Vista</h3>
+					<p class="text-lg opacity-90">Stunning alpine landscape</p>
+					<div class="mt-3">
+						<span class="inline-flex items-center text-sm font-medium text-primary">
+							Explore →
+						</span>
+					</div>
+				</div>
+			}
+			@carousel.Item() {
+				@Gallery003ImageSlide("/assets/img/placeholder.svg", "Desert Dunes")
+				<div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-black/40 text-white p-8">
+					<h3 class="text-2xl md:text-3xl font-bold mb-2">Desert Dunes</h3>
+					<p class="text-lg opacity-90">Vast desert landscapes</p>
+					<div class="mt-3">
+						<span class="inline-flex items-center text-sm font-medium text-primary">
+							Explore →
+						</span>
+					</div>
+				</div>
+			}
+		}
+		@carousel.Previous()
+		@carousel.Next()
+		@carousel.Indicators(carousel.IndicatorsProps{
+			Count: 4,
+		})
+	}
+}
+
+templ Gallery003ImageSlide(src string, alt string) {
+	@aspectratio.AspectRatio(aspectratio.Props{
+		Ratio: aspectratio.RatioWide,
+	}) {
+		<img
+			src={ src }
+			alt={ alt }
+			class="w-full h-full object-cover"
+		/>
+	}
+}

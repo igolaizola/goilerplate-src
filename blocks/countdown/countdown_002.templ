@@ -1,0 +1,90 @@
+package countdown
+
+import (
+	"github.com/templui/templui/components/button"
+	"github.com/templui/templui/components/card"
+)
+
+templ Countdown002() {
+	@Countdown002Script()
+	<div class="flex min-h-svh w-full items-center justify-center p-6 md:p-10">
+		@card.Card(card.Props{
+			Class: "w-full max-w-2xl",
+		}) {
+			@card.Content() {
+				<div class="flex flex-col justify-center items-start">
+					<h3 class="text-sm font-medium text-primary mb-2">Annual Conference 2025</h3>
+					<h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold mb-6">The Future of Design Systems</h2>
+					<p class="text-muted-foreground max-w-md mb-8">Join us for an enlightening discussion on the evolution of design systems and their impact on modern development workflows.</p>
+					<div class="flex space-x-2 sm:space-x-4 lg:space-x-6 mb-8" id="countdown002-container">
+						@Countdown002CountdownDigit("00", "Days", "countdown002-days")
+						@Countdown002CountdownDigit("00", "Hours", "countdown002-hours")
+						@Countdown002CountdownDigit("00", "Minutes", "countdown002-minutes")
+						@Countdown002CountdownDigit("00", "Seconds", "countdown002-seconds")
+					</div>
+				</div>
+				<div class="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-4">
+					@button.Button(button.Props{
+						Variant: button.VariantDefault,
+					}) {
+						Register Now
+					}
+					@button.Button(button.Props{
+						Variant: button.VariantOutline,
+					}) {
+						Learn More
+					}
+				</div>
+			}
+		}
+	</div>
+}
+
+templ Countdown002CountdownDigit(value, label string, id string) {
+	<div class="text-center">
+		<div class="flex h-16 w-16 items-center justify-center rounded-full border-2 border-border bg-background">
+			<span id={ id } class="text-lg sm:text-xl lg:text-2xl font-bold">{ value }</span>
+		</div>
+		<span class="text-xs block mt-2">{ label }</span>
+	</div>
+}
+
+// JavaScript logic for the countdown timer
+templ Countdown002Script() {
+	<script nonce={ templ.GetNonce(ctx) }>
+		// EASY TO CUSTOMIZE:
+		// Set your target date here (30 days from now by default)
+		const targetDate002 = new Date();
+		targetDate002.setDate(targetDate002.getDate() + 30);
+		
+		// Initialize countdown
+		function initCountdown002() {
+			// Update countdown every second
+			const countdownInterval = setInterval(function() {
+				const now = new Date().getTime();
+				const distance = targetDate002.getTime() - now;
+				
+				// Calculate time units
+				const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+				const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+				const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+				const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+				
+				// Update the countdown elements
+				document.getElementById('countdown002-days').textContent = days.toString().padStart(2, '0');
+				document.getElementById('countdown002-hours').textContent = hours.toString().padStart(2, '0');
+				document.getElementById('countdown002-minutes').textContent = minutes.toString().padStart(2, '0');
+				document.getElementById('countdown002-seconds').textContent = seconds.toString().padStart(2, '0');
+				
+				// If the countdown is over
+				if (distance < 0) {
+					clearInterval(countdownInterval);
+					document.getElementById('countdown002-container').innerHTML = "<div class='text-center py-4'>The conference has started!</div>";
+				}
+			}, 1000);
+		}
+		
+		// Start the countdown when the page loads
+		document.addEventListener('DOMContentLoaded', initCountdown002);
+	</script>
+}

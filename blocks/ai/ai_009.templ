@@ -1,0 +1,77 @@
+package ai
+
+import (
+	"github.com/templui/templui/components/icon"
+	"github.com/templui/templui/components/badge"
+	"github.com/templui/templui/components/button"
+	"github.com/templui/templui/components/card"
+	"github.com/templui/templui/components/textarea"
+)
+
+templ AI009() {
+	<section class="flex min-h-svh w-full items-center justify-center p-6 md:p-10">
+		<div class="w-full max-w-3xl">
+			@AI009WithMetadata()
+		</div>
+	</section>
+}
+
+templ AI009WithMetadata() {
+	@card.Card() {
+		@card.Header(card.HeaderProps{Class: "pb-4"}) {
+			@card.Title(card.TitleProps{Class: "text-base"}) {
+				AI Prompt with Metadata
+			}
+		}
+		@card.Content() {
+			<div class="space-y-3">
+				<div class="flex items-center justify-between">
+					<div class="flex items-center gap-2">
+						<div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+							@icon.Bot(icon.Props{Class: "size-5 text-primary-foreground"})
+						</div>
+						<div>
+							<p class="text-sm font-medium">AI Assistant</p>
+							<p class="text-xs text-muted-foreground">Model: GPT-4</p>
+						</div>
+					</div>
+					<div class="flex items-center gap-2">
+						@badge.Badge(badge.Props{
+							Variant: badge.VariantSecondary,
+							Class:   "text-xs",
+						}) {
+							2,048 tokens left
+						}
+					</div>
+				</div>
+				@textarea.Textarea(textarea.Props{
+					Placeholder: "Type your prompt here...",
+					Class:       "min-h-[100px] border-0 resize-none focus:ring-0 p-4",
+					Rows:        4,
+				})
+				<div class="flex flex-wrap gap-3 items-center justify-between p-3">
+					<div class="flex items-center gap-3 text-xs text-muted-foreground">
+						<button class="hover:text-foreground transition-colors flex items-center gap-1">
+							@icon.Paperclip(icon.Props{Class: "size-3.5"})
+							Attach
+						</button>
+						<button class="hover:text-foreground transition-colors flex items-center gap-1">
+							@icon.History(icon.Props{Class: "size-3.5"})
+							History
+						</button>
+						<button class="hover:text-foreground transition-colors flex items-center gap-1">
+							@icon.Settings(icon.Props{Class: "size-3.5"})
+							Settings
+						</button>
+					</div>
+					@button.Button(button.Props{
+						Size: button.SizeSm,
+					}) {
+						Generate
+						@icon.Sparkles(icon.Props{Class: "size-3.5 ml-1"})
+					}
+				</div>
+			</div>
+		}
+	}
+}

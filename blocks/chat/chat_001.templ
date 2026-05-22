@@ -1,0 +1,111 @@
+package chat
+
+import (
+	"fmt"
+	"github.com/templui/templui/components/avatar"
+	"github.com/templui/templui/components/badge"
+	"github.com/templui/templui/components/card"
+	"github.com/templui/templui/components/input"
+)
+
+templ Chat001() {
+	<section class="flex min-h-svh w-full items-center justify-center p-6 md:p-10">
+		<div class="w-full max-w-md">
+			@card.Card(card.Props{Class: "overflow-hidden"}) {
+				@Chat001Header()
+				@Chat001ConversationList()
+			}
+		</div>
+	</section>
+}
+
+templ Chat001Header() {
+	<div class="border-b px-4 py-3">
+		<h2 class="text-lg font-semibold">Messages</h2>
+		<div class="mt-3">
+			@input.Input(input.Props{
+				Placeholder: "Search conversations...",
+				Class:       "h-9",
+			})
+		</div>
+	</div>
+}
+
+templ Chat001ConversationList() {
+	<div class="divide-y">
+		@Chat001ConversationItem(
+			"/assets/img/avatar-gh-1.png",
+			"Sarah Chen",
+			"Hey! Are we still on for the meeting tomorrow?",
+			"2m",
+			true,
+			3,
+		)
+		@Chat001ConversationItem(
+			"/assets/img/avatar-gh-2.png",
+			"Alex Rivera",
+			"Thanks for the quick response on the project",
+			"15m",
+			false,
+			0,
+		)
+		@Chat001ConversationItem(
+			"/assets/img/avatar-gh-3.png",
+			"Team Design",
+			"Jordan: The new mockups look great!",
+			"1h",
+			false,
+			0,
+		)
+		@Chat001ConversationItem(
+			"/assets/img/avatar-gh-4.png",
+			"Emma Wilson",
+			"Can you review the latest PR when you get a chance?",
+			"3h",
+			true,
+			1,
+		)
+		@Chat001ConversationItem(
+			"/assets/img/avatar-gh-5.png",
+			"Marcus Johnson",
+			"Great work on the presentation yesterday",
+			"1d",
+			false,
+			0,
+		)
+	</div>
+}
+
+templ Chat001ConversationItem(avatarUrl, name, lastMessage, time string, isOnline bool, unreadCount int) {
+	<div class="flex items-center gap-3 px-4 py-3 hover:bg-muted/50 cursor-pointer transition-colors">
+		<div class="relative">
+			@avatar.Avatar() {
+				@avatar.Image(avatar.ImageProps{
+					Src: avatarUrl,
+					Alt: name,
+				})
+				@avatar.Fallback() {
+					U
+				}
+			}
+			if isOnline {
+				<span class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-background rounded-full"></span>
+			}
+		</div>
+		<div class="flex-1 min-w-0">
+			<div class="flex items-center justify-between mb-1">
+				<p class="font-medium text-sm">{ name }</p>
+				<span class="text-xs text-muted-foreground">{ time }</span>
+			</div>
+			<p class="text-sm text-muted-foreground truncate">{ lastMessage }</p>
+		</div>
+		if unreadCount > 0 {
+			@badge.Badge(badge.Props{
+				Variant: badge.VariantDefault,
+				Class:   "h-5 w-5 p-0 flex items-center justify-center rounded-full",
+			}) {
+				{ fmt.Sprintf("%d", unreadCount) }
+			}
+		}
+	</div>
+}

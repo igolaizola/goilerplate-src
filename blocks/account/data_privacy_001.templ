@@ -1,0 +1,198 @@
+package account
+
+import (
+	"github.com/templui/templui/components/icon"
+	"github.com/templui/templui/components/alert"
+	"github.com/templui/templui/components/button"
+	"github.com/templui/templui/components/card"
+	"github.com/templui/templui/components/checkbox"
+	"github.com/templui/templui/components/form"
+	"github.com/templui/templui/components/input"
+	"github.com/templui/templui/components/label"
+)
+
+templ DataPrivacy001() {
+	<div class="container mx-auto px-4 py-8">
+		<div class="max-w-4xl mx-auto">
+			@DataPrivacy001Header()
+			<div class="space-y-6">
+				@DataPrivacy001ExportDataSection()
+				@DataPrivacy001DeleteAccountSection()
+			</div>
+		</div>
+	</div>
+}
+
+templ DataPrivacy001Header() {
+	<div class="mb-8">
+		<h2 class="text-3xl font-bold text-foreground mb-2">Data & Privacy</h2>
+		<p class="text-muted-foreground">Download your data or permanently delete your account</p>
+	</div>
+}
+
+templ DataPrivacy001ExportDataSection() {
+	@card.Card() {
+		@card.Header() {
+			@card.Title() {
+				<div class="flex items-center gap-2">
+					@icon.Download(icon.Props{Class: "size-5"})
+					Export Your Data
+				</div>
+			}
+			@card.Description() {
+				Download a copy of all your data stored in our systems
+			}
+		}
+		@card.Content() {
+			<div class="space-y-4">
+				<p class="text-sm text-muted-foreground">
+					You can request a complete copy of your data at any time. This includes:
+				</p>
+				<div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+					@DataPrivacy001DataItem("Profile information", icon.User(icon.Props{Class: "size-4"}))
+					@DataPrivacy001DataItem("Account settings", icon.Settings(icon.Props{Class: "size-4"}))
+					@DataPrivacy001DataItem("Activity history", icon.Clock(icon.Props{Class: "size-4"}))
+					@DataPrivacy001DataItem("Uploaded files", icon.File(icon.Props{Class: "size-4"}))
+					@DataPrivacy001DataItem("API usage data", icon.ChartBar(icon.Props{Class: "size-4"}))
+					@DataPrivacy001DataItem("Billing records", icon.CreditCard(icon.Props{Class: "size-4"}))
+				</div>
+				<div class="pt-4">
+					<h4 class="font-medium mb-3">Select Export Format</h4>
+					<div class="space-y-2">
+						@form.ItemFlex() {
+							@checkbox.Checkbox(checkbox.Props{
+								ID:      "account009-json",
+								Checked: true,
+							})
+							@label.Label(label.Props{For: "account009-json", Class: "text-sm font-normal"}) {
+								<div>
+									<p class="font-medium">JSON Format</p>
+									<p class="text-muted-foreground">Machine-readable format, ideal for data portability</p>
+								</div>
+							}
+						}
+						@form.ItemFlex() {
+							@checkbox.Checkbox(checkbox.Props{
+								ID: "account009-csv",
+							})
+							@label.Label(label.Props{For: "account009-csv", Class: "text-sm font-normal"}) {
+								<div>
+									<p class="font-medium">CSV Format</p>
+									<p class="text-muted-foreground">Spreadsheet format for easy viewing and analysis</p>
+								</div>
+							}
+						}
+					</div>
+				</div>
+			</div>
+		}
+		@card.Footer(card.FooterProps{
+			Class: "flex-col gap-2 items-start",
+		}) {
+			@button.Button() {
+				@icon.Download(icon.Props{Class: "size-4"})
+				<span class="ml-2">Request Data Export</span>
+			}
+			<p class="text-sm text-muted-foreground">
+				We'll email you when your data export is ready. This usually takes 24-48 hours.
+			</p>
+		}
+	}
+}
+
+templ DataPrivacy001DataItem(label string, iconComponent templ.Component) {
+	<div class="flex items-center gap-2">
+		<div class="text-muted-foreground">
+			@iconComponent
+		</div>
+		<span class="text-sm">{ label }</span>
+	</div>
+}
+
+templ DataPrivacy001DeleteAccountSection() {
+	@card.Card(card.Props{Class: "border-destructive/50"}) {
+		@card.Header() {
+			@card.Title(card.TitleProps{Class: "text-destructive"}) {
+				<div class="flex items-center gap-2">
+					@icon.TriangleAlert(icon.Props{Class: "size-5"})
+					Delete Account
+				</div>
+			}
+			@card.Description() {
+				Permanently delete your account and all associated data
+			}
+		}
+		@card.Content() {
+			@alert.Alert(alert.Props{Variant: alert.VariantDestructive}) {
+				@icon.TriangleAlert(icon.Props{Class: "size-4"})
+				@alert.Title() {
+					Warning: This action cannot be undone
+				}
+				@alert.Description() {
+					Once you delete your account, all your data will be permanently removed from our servers.
+				}
+			}
+			<div class="mt-4 space-y-4">
+				<div>
+					<h4 class="font-medium mb-2">What happens when you delete your account:</h4>
+					<ul class="space-y-2 text-sm text-muted-foreground">
+						<li class="flex items-start gap-2">
+							<span class="text-destructive mt-0.5">•</span>
+							<span>All your personal information will be permanently deleted</span>
+						</li>
+						<li class="flex items-start gap-2">
+							<span class="text-destructive mt-0.5">•</span>
+							<span>You will lose access to all services and features</span>
+						</li>
+						<li class="flex items-start gap-2">
+							<span class="text-destructive mt-0.5">•</span>
+							<span>Any active subscriptions will be cancelled immediately</span>
+						</li>
+						<li class="flex items-start gap-2">
+							<span class="text-destructive mt-0.5">•</span>
+							<span>Your username and email cannot be used to create a new account</span>
+						</li>
+					</ul>
+				</div>
+				<div class="pt-4 border-t">
+					<form class="space-y-4">
+						@form.Item() {
+							@label.Label(label.Props{For: "account009-confirm"}) {
+								To confirm deletion, type "DELETE" below:
+							}
+							@input.Input(input.Props{
+								ID:          "account009-confirm",
+								Placeholder: "Type DELETE to confirm",
+							})
+						}
+						@form.ItemFlex() {
+							@checkbox.Checkbox(checkbox.Props{
+								ID: "account009-understand",
+							})
+							@label.Label(label.Props{For: "account009-understand", Class: "text-sm font-normal"}) {
+								I understand that this action is permanent and cannot be undone
+							}
+						}
+					</form>
+				</div>
+			</div>
+		}
+		@card.Footer() {
+			<div class="flex flex-col sm:flex-row gap-3">
+				@button.Button(button.Props{
+					Variant: button.VariantOutline,
+					Class:   "w-full sm:w-auto",
+				}) {
+					Cancel
+				}
+				@button.Button(button.Props{
+					Variant: button.VariantDestructive,
+					Class:   "w-full sm:w-auto",
+				}) {
+					@icon.Trash2(icon.Props{Class: "size-4"})
+					<span class="ml-2">Delete My Account</span>
+				}
+			</div>
+		}
+	}
+}

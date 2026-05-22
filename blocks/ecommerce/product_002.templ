@@ -1,0 +1,111 @@
+package ecommerce
+
+import (
+	"github.com/templui/templui/components/icon"
+	"github.com/templui/templui/components/badge"
+	"github.com/templui/templui/components/button"
+	"github.com/templui/templui/components/card"
+	"github.com/templui/templui/components/rating"
+)
+
+// Product002 - Product Grid
+templ Product002() {
+	<div class="min-h-screen p-6 md:p-10">
+		<div class="max-w-7xl mx-auto">
+			@Product002Header()
+			@Product002Grid()
+		</div>
+	</div>
+}
+
+templ Product002Header() {
+	<div class="mb-8">
+		<h2 class="text-3xl font-bold">Featured Products</h2>
+		<p class="text-muted-foreground mt-2">Discover our hand-picked selection</p>
+	</div>
+}
+
+templ Product002Grid() {
+	<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+		@Product002ProductCard("Wireless Headphones", "$199", "$249", 4.5, "/assets/img/placeholder.svg", true, "Sale")
+		@Product002ProductCard("Smart Watch", "$399", "", 4.8, "/assets/img/placeholder.svg", false, "")
+		@Product002ProductCard("Camera Lens", "$899", "$999", 4.6, "/assets/img/placeholder.svg", true, "-10%")
+		@Product002ProductCard("Laptop Stand", "$59", "", 4.3, "/assets/img/placeholder.svg", false, "")
+	</div>
+}
+
+templ Product002ProductCard(name string, price string, oldPrice string, ratingValue float64, imageUrl string, hasBadge bool, badgeText string) {
+	@card.Card(card.Props{
+		Class: "overflow-hidden hover:shadow-lg transition-all duration-200",
+	}) {
+		<div class="aspect-square relative overflow-hidden bg-muted">
+			<img
+				src={ imageUrl }
+				alt={ name }
+				class="w-full h-full object-cover hover:scale-105 transition-transform duration-200"
+			/>
+			if hasBadge {
+				<div class="absolute top-2 left-2">
+					@badge.Badge(badge.Props{
+						Variant: badge.VariantSecondary,
+					}) {
+						{ badgeText }
+					}
+				</div>
+			}
+		</div>
+		@card.Content() {
+			<div class="space-y-3">
+				@Product002ProductInfo(name, price, oldPrice, ratingValue)
+				@Product002Actions()
+			</div>
+		}
+	}
+}
+
+templ Product002ProductInfo(name string, price string, oldPrice string, ratingValue float64) {
+	<div>
+		<h3 class="font-semibold line-clamp-1">{ name }</h3>
+		<div class="flex items-center gap-2 mt-1">
+			<div class="flex items-center">
+				@rating.Rating(rating.Props{
+					Value:    ratingValue,
+					ReadOnly: true,
+					Class:    "flex-row items-center",
+				}) {
+					@rating.Group() {
+						for i := 1; i <= 5; i++ {
+							@rating.Item(rating.ItemProps{
+								Value: i,
+								Style: rating.StyleStar,
+							})
+						}
+					}
+				}
+			</div>
+			<span class="text-xs text-muted-foreground">({ ratingValue })</span>
+		</div>
+		<div class="mt-2 flex items-baseline gap-2">
+			<span class="font-bold text-lg">{ price }</span>
+			if oldPrice != "" {
+				<span class="text-sm text-muted-foreground line-through">{ oldPrice }</span>
+			}
+		</div>
+	</div>
+}
+
+templ Product002Actions() {
+	<div class="flex gap-2">
+		@button.Button(button.Props{
+			Class: "flex-1",
+		}) {
+			Add to Cart
+		}
+		@button.Button(button.Props{
+			Variant: button.VariantOutline,
+			Size:    button.SizeIcon,
+		}) {
+			@icon.Heart(icon.Props{Class: "size-3.5"})
+		}
+	</div>
+}

@@ -1,0 +1,158 @@
+package feature
+
+import (
+	"github.com/templui/templui/components/icon"
+	"github.com/templui/templui/components/avatar"
+	"github.com/templui/templui/components/badge"
+	"github.com/templui/templui/components/button"
+	"github.com/templui/templui/components/card"
+	"github.com/templui/templui/components/separator"
+)
+
+templ Feature004() {
+	<div class="flex min-h-svh w-full items-center justify-center p-6 md:p-10 bg-gradient-to-br from-background to-muted">
+		<div class="py-16 lg:py-24 max-w-6xl w-full">
+			@Feature004Header()
+			@Feature004Content()
+		</div>
+	</div>
+}
+
+templ Feature004Header() {
+	<div class="text-center mb-16">
+		@badge.Badge(badge.Props{
+			Variant: badge.VariantSecondary,
+			Class:   "mb-4",
+		}) {
+			@icon.Sparkles(icon.Props{Class: "size-3.5"})
+			Features that Matter
+		}
+		<h2 class="text-4xl font-bold mb-6">
+			Everything You Need in <span class="text-primary">One Package</span>
+		</h2>
+		<p class="text-xl text-muted-foreground max-w-3xl mx-auto">
+			From design to deployment, we've got you covered with professional-grade tools and components.
+		</p>
+	</div>
+}
+
+templ Feature004Content() {
+	<div class="grid gap-8 lg:grid-cols-2 items-start">
+		<div class="space-y-8">
+			<div>
+				<h3 class="text-2xl font-semibold mb-6 flex items-center gap-2">
+					@icon.Palette(icon.Props{Class: "size-5 text-primary"})
+					Design System
+				</h3>
+				<div class="grid gap-4 sm:grid-cols-2">
+					@Feature004FeatureItem("200+ Components", "Pre-built UI elements", icon.Package)
+					@Feature004FeatureItem("Dark Mode", "Beautiful light & dark themes", icon.Moon)
+					@Feature004FeatureItem("Responsive", "Mobile-first approach", icon.Smartphone)
+					@Feature004FeatureItem("Customizable", "Easy theme configuration", icon.Settings)
+				</div>
+			</div>
+			<div>
+				<h3 class="text-2xl font-semibold mb-6 flex items-center gap-2">
+					@icon.Code(icon.Props{Class: "size-5 text-primary"})
+					Developer Experience
+				</h3>
+				<div class="grid gap-4 sm:grid-cols-2">
+					@Feature004FeatureItem("Go", "Full type safety", icon.Shield)
+					@Feature004FeatureItem("Zero Config", "Works out of the box", icon.Zap)
+					@Feature004FeatureItem("Tree Shaking", "Optimized bundle size", icon.Minimize)
+					@Feature004FeatureItem("Hot Reload", "Instant development", icon.RefreshCw)
+				</div>
+			</div>
+		</div>
+		@Feature004Sidebar()
+	</div>
+}
+
+templ Feature004Sidebar() {
+	<div class="space-y-6">
+		@card.Card(card.Props{
+			Class: " shadow-xl",
+		}) {
+			@card.Header() {
+				@card.Title(card.TitleProps{
+					Class: "text-center",
+				}) {
+					Ready to Get Started?
+				}
+				@card.Description(card.DescriptionProps{
+					Class: "text-center",
+				}) {
+					Join thousands of developers building better apps
+				}
+			}
+			@card.Content(card.ContentProps{
+				Class: "space-y-6",
+			}) {
+				<div class="text-center">
+					<div class="text-3xl font-bold mb-2 text-primary">$29</div>
+					<div class="text-sm text-muted-foreground">per developer / month</div>
+				</div>
+				@separator.Separator()
+				<div class="space-y-3">
+					<div class="flex items-center gap-3">
+						@icon.Check(icon.Props{Class: "size-4 text-primary"})
+						<span class="text-sm">Unlimited projects</span>
+					</div>
+					<div class="flex items-center gap-3">
+						@icon.Check(icon.Props{Class: "size-4 text-primary"})
+						<span class="text-sm">All components included</span>
+					</div>
+					<div class="flex items-center gap-3">
+						@icon.Check(icon.Props{Class: "size-4 text-primary"})
+						<span class="text-sm">Premium support</span>
+					</div>
+					<div class="flex items-center gap-3">
+						@icon.Check(icon.Props{Class: "size-4 text-primary"})
+						<span class="text-sm">Lifetime updates</span>
+					</div>
+				</div>
+				@button.Button(button.Props{
+					Class: "w-full",
+				}) {
+					Start Free Trial
+					@icon.ArrowRight(icon.Props{Class: "size-4 ml-2"})
+				}
+				<p class="text-xs text-center text-muted-foreground">
+					14-day free trial • No credit card required
+				</p>
+			}
+		}
+		<div class="bg-primary rounded-xl p-6 text-primary-foreground">
+			<div class="flex items-center gap-3 mb-4">
+				@icon.Trophy(icon.Props{Class: "size-6"})
+				<h4 class="font-semibold">Enterprise Ready</h4>
+			</div>
+			<p class="text-primary-foreground/80 text-sm mb-4">
+				Need custom solutions? We offer enterprise packages with dedicated support and custom components.
+			</p>
+			@button.Button(button.Props{
+				Variant: button.VariantSecondary,
+			}) {
+				Contact Sales
+			}
+		</div>
+	</div>
+}
+
+templ Feature004FeatureItem(title, description string, iconFunc func(...icon.Props) templ.Component) {
+	@card.Card() {
+		@card.Content(card.ContentProps{
+			Class: "p-4 flex items-center gap-3",
+		}) {
+			@avatar.Avatar(avatar.Props{
+				Class: "h-8 w-8 rounded-sm bg-primary/10 text-primary",
+			}) {
+				@iconFunc(icon.Props{Class: "size-4"})
+			}
+			<div>
+				<div class="font-medium text-sm">{ title }</div>
+				<div class="text-xs text-muted-foreground">{ description }</div>
+			</div>
+		}
+	}
+}

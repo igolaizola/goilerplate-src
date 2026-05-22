@@ -1,0 +1,195 @@
+package profile
+
+import (
+	"github.com/templui/templui/components/icon"
+	"github.com/templui/templui/components/avatar"
+	"github.com/templui/templui/components/badge"
+	"github.com/templui/templui/components/button"
+	"github.com/templui/templui/components/card"
+)
+
+templ ProfileOverview001() {
+	<div class="container mx-auto px-4 py-8">
+		<div class="max-w-6xl mx-auto">
+			@ProfileOverview001Header()
+			@ProfileOverview001Overview()
+			@ProfileOverview001Stats()
+			@ProfileOverview001RecentActivity()
+		</div>
+	</div>
+}
+
+templ ProfileOverview001Header() {
+	<div class="mb-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+		<div class="flex items-center gap-4">
+			@avatar.Avatar(avatar.Props{Class: "h-16 w-16"}) {
+				@avatar.Image(avatar.ImageProps{
+					Src: "/assets/img/avatar-gh-9.png",
+					Alt: "Profile picture",
+				})
+				@avatar.Fallback() {
+					JD
+				}
+			}
+			<div>
+				<h1 class="text-3xl font-bold">John Doe</h1>
+				<p class="text-muted-foreground">{ "@johndoe" }</p>
+				<div class="flex items-center gap-2 mt-2">
+					@badge.Badge(badge.Props{Variant: badge.VariantSecondary}) {
+						Pro Member
+					}
+					@badge.Badge(badge.Props{Variant: badge.VariantOutline}) {
+						Verified
+					}
+				</div>
+			</div>
+		</div>
+		<div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
+			@button.Button(button.Props{
+				Variant: button.VariantOutline,
+				Class:   "w-full sm:w-auto",
+			}) {
+				@icon.Share2(icon.Props{Class: "size-4"})
+				<span class="ml-2">Share Profile</span>
+			}
+			@button.Button(button.Props{
+				Class: "w-full sm:w-auto",
+			}) {
+				@icon.Settings(icon.Props{Class: "size-4"})
+				<span class="ml-2">Edit Profile</span>
+			}
+		</div>
+	</div>
+}
+
+templ ProfileOverview001Overview() {
+	<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+		@ProfileOverview001InfoCard("Personal Information", icon.User(icon.Props{Class: "size-5"})) {
+			@ProfileOverview001InfoItem("Full Name", "John Doe")
+			@ProfileOverview001InfoItem("Email", "john@example.com")
+			@ProfileOverview001InfoItem("Phone", "+1 (555) 123-4567")
+			@ProfileOverview001InfoItem("Location", "San Francisco, CA")
+		}
+		@ProfileOverview001InfoCard("Professional Details", icon.Briefcase(icon.Props{Class: "size-5"})) {
+			@ProfileOverview001InfoItem("Company", "Acme Inc.")
+			@ProfileOverview001InfoItem("Position", "Senior Developer")
+			@ProfileOverview001InfoItem("Department", "Engineering")
+			@ProfileOverview001InfoItem("Employee ID", "#12345")
+		}
+		@ProfileOverview001InfoCard("Account Details", icon.Shield(icon.Props{Class: "size-5"})) {
+			@ProfileOverview001InfoItem("Member Since", "January 2023")
+			@ProfileOverview001InfoItem("Account Type", "Professional")
+			@ProfileOverview001InfoItem("Status", "Active")
+			@ProfileOverview001InfoItem("Last Login", "2 hours ago")
+		}
+	</div>
+}
+
+templ ProfileOverview001InfoCard(title string, iconComponent templ.Component) {
+	@card.Card() {
+		@card.Header() {
+			@card.Title() {
+				<div class="flex items-center gap-2">
+					@iconComponent
+					{ title }
+				</div>
+			}
+		}
+		@card.Content() {
+			<div class="space-y-3">
+				{ children... }
+			</div>
+		}
+	}
+}
+
+templ ProfileOverview001InfoItem(label, value string) {
+	<div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1">
+		<span class="text-sm text-muted-foreground">{ label }</span>
+		<span class="text-sm font-medium">{ value }</span>
+	</div>
+}
+
+templ ProfileOverview001Stats() {
+	<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+		@ProfileOverview001StatCard("Projects", "12", "+2 this month", icon.Folder(icon.Props{Class: "size-5"}))
+		@ProfileOverview001StatCard("Team Members", "8", "2 pending invites", icon.Users(icon.Props{Class: "size-5"}))
+		@ProfileOverview001StatCard("Storage Used", "45.2 GB", "54% of quota", icon.HardDrive(icon.Props{Class: "size-5"}))
+		@ProfileOverview001StatCard("API Calls", "1.2M", "This month", icon.Activity(icon.Props{Class: "size-5"}))
+	</div>
+}
+
+templ ProfileOverview001StatCard(title, value, subtitle string, iconComponent templ.Component) {
+	@card.Card() {
+		@card.Content(card.ContentProps{Class: "p-4 sm:p-6"}) {
+			<div class="flex items-center justify-between mb-2">
+				<span class="text-sm text-muted-foreground">{ title }</span>
+				<div class="text-muted-foreground">
+					@iconComponent
+				</div>
+			</div>
+			<div class="text-2xl font-bold">{ value }</div>
+			<p class="text-sm text-muted-foreground mt-1">{ subtitle }</p>
+		}
+	}
+}
+
+templ ProfileOverview001RecentActivity() {
+	@card.Card() {
+		@card.Header() {
+			@card.Title() {
+				Recent Activity
+			}
+			@card.Description() {
+				Your latest actions and updates
+			}
+		}
+		@card.Content() {
+			<div class="space-y-4">
+				@ProfileOverview001ActivityItem(
+					icon.FileText(icon.Props{Class: "size-4"}),
+					"Updated profile information",
+					"2 hours ago",
+				)
+				@ProfileOverview001ActivityItem(
+					icon.UserPlus(icon.Props{Class: "size-4"}),
+					"Invited team member sarah@example.com",
+					"5 hours ago",
+				)
+				@ProfileOverview001ActivityItem(
+					icon.Key(icon.Props{Class: "size-4"}),
+					"Generated new API key",
+					"1 day ago",
+				)
+				@ProfileOverview001ActivityItem(
+					icon.Shield(icon.Props{Class: "size-4"}),
+					"Enabled two-factor authentication",
+					"3 days ago",
+				)
+				@ProfileOverview001ActivityItem(
+					icon.CreditCard(icon.Props{Class: "size-4"}),
+					"Updated billing information",
+					"1 week ago",
+				)
+			</div>
+		}
+		@card.Footer() {
+			@button.Button(button.Props{
+				Variant: button.VariantOutline,
+				Class:   "w-full",
+			}) {
+				View All Activity
+			}
+		}
+	}
+}
+
+templ ProfileOverview001ActivityItem(iconComponent templ.Component, title, time string) {
+	<div class="flex items-center gap-3">
+		@iconComponent
+		<div class="flex-1">
+			<p class="text-sm font-medium">{ title }</p>
+			<p class="text-xs text-muted-foreground">{ time }</p>
+		</div>
+	</div>
+}

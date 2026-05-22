@@ -1,0 +1,49 @@
+package cookie
+
+import (
+	"github.com/templui/templui/components/icon"
+	"github.com/templui/templui/components/button"
+	"github.com/templui/templui/components/card"
+)
+
+templ Cookie004() {
+	<div class="fixed top-0 left-0 right-0 z-50">
+		@card.Card(card.Props{
+			Class: "rounded-none border-0 border-b shadow-sm",
+		}) {
+			@card.Content(card.ContentProps{
+				Class: "py-3 px-4",
+			}) {
+				<div class="flex items-center justify-between max-w-7xl mx-auto">
+					<div class="flex items-center space-x-4 flex-1">
+						<div class="hidden sm:block">
+							@icon.Cookie(icon.Props{Class: "size-5"})
+						</div>
+						<div class="flex-1">
+							<p class="text-sm">
+								<span class="font-medium">Cookie Policy:</span>
+								<span class="text-muted-foreground ml-1">
+									We use cookies to provide you with the best experience on our website.
+								</span>
+								<a href="#" class="text-primary hover:underline ml-1">Learn more</a>
+							</p>
+						</div>
+					</div>
+					<div class="flex items-center space-x-2 ml-4">
+						@button.Button(button.Props{
+							Class: "text-xs px-4 py-1.5",
+						}) {
+							Accept
+						}
+						@button.Button(button.Props{
+							Variant: button.VariantGhost,
+							Class:   "p-1.5",
+						}) {
+							@icon.X(icon.Props{Class: "size-4"})
+						}
+					</div>
+				</div>
+			}
+		}
+	</div>
+}

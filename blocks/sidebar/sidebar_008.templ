@@ -1,0 +1,453 @@
+package sidebar
+
+import (
+	"github.com/templui/templui/components/icon"
+	"github.com/templui/templui/components/avatar"
+	"github.com/templui/templui/components/breadcrumb"
+	"github.com/templui/templui/components/calendar"
+	"github.com/templui/templui/components/checkbox"
+	"github.com/templui/templui/components/dropdown"
+	"github.com/templui/templui/components/label"
+	"github.com/templui/templui/components/sidebar"
+)
+
+templ Sidebar008() {
+	@sidebar.Layout() {
+		// Left Sidebar with normal trigger
+		@Sidebar008LeftSidebar()
+		// Main Content Area
+		@sidebar.Inset() {
+			<div class="flex h-full flex-col">
+				<header class="bg-background sticky top-0 flex h-14 shrink-0 items-center gap-2">
+					<div class="flex flex-1 items-center gap-2 px-3">
+						@sidebar.Trigger(sidebar.TriggerProps{Target: "left"})
+						<div class="h-4 w-px bg-border mr-2"></div>
+						@breadcrumb.Breadcrumb() {
+							@breadcrumb.List() {
+								@breadcrumb.Item() {
+									@breadcrumb.Page() {
+										Project Management & Task Tracking
+									}
+								}
+							}
+						}
+					</div>
+				</header>
+				<div class="flex-1 overflow-y-auto p-6">
+					<!-- Content goes here -->
+				</div>
+			</div>
+		}
+		// Right Sidebar without trigger
+		@Sidebar008RightSidebar()
+	}
+}
+
+templ Sidebar008LeftSidebar() {
+	@sidebar.Sidebar(sidebar.Props{
+		ID:   "left",
+		Side: sidebar.SideLeft,
+	}) {
+		@sidebar.Header() {
+			@Sidebar008TeamSwitcher()
+			@Sidebar008MainNav()
+		}
+		@sidebar.Content() {
+			@Sidebar008Favorites()
+			@Sidebar008Workspaces()
+			@Sidebar008SecondaryNav()
+		}
+	}
+}
+
+templ Sidebar008RightSidebar() {
+	@sidebar.Sidebar(sidebar.Props{
+		Side:  sidebar.SideRight,
+		Class: "hidden md:hidden lg:flex",
+	}) {
+		@sidebar.Header() {
+			@Sidebar008UserNav()
+		}
+		@sidebar.Content() {
+			@Sidebar008DatePicker()
+			@sidebar.Separator()
+			@Sidebar008Calendars()
+		}
+		@sidebar.Footer() {
+			@sidebar.Menu() {
+				@sidebar.MenuItem() {
+					@sidebar.MenuButton() {
+						@icon.Plus(icon.Props{Class: "size-4"})
+						<span>New Calendar</span>
+					}
+				}
+			}
+		}
+	}
+}
+
+templ Sidebar008TeamSwitcher() {
+	@dropdown.Dropdown() {
+		@dropdown.Trigger() {
+			@sidebar.Menu() {
+				@sidebar.MenuItem() {
+					@sidebar.MenuButton() {
+						@icon.Command(icon.Props{Class: "size-4"})
+						<span class="font-semibold">Acme Inc</span>
+					}
+				}
+			}
+		}
+		@dropdown.Content(dropdown.ContentProps{
+			Class: "w-48",
+		}) {
+			@dropdown.Label() {
+				Teams
+			}
+			@dropdown.Separator()
+			@dropdown.Item() {
+				@icon.Command(icon.Props{Class: "mr-2 size-4"})
+				Acme Inc
+				<span class="ml-auto text-xs">Enterprise</span>
+			}
+			@dropdown.Item() {
+				@icon.Waves(icon.Props{Class: "mr-2 size-4"})
+				Acme Corp.
+				<span class="ml-auto text-xs">Startup</span>
+			}
+			@dropdown.Item() {
+				@icon.Command(icon.Props{Class: "mr-2 size-4"})
+				Evil Corp.
+				<span class="ml-auto text-xs">Free</span>
+			}
+		}
+	}
+}
+
+templ Sidebar008MainNav() {
+	@sidebar.Menu() {
+		@sidebar.MenuItem() {
+			@sidebar.MenuButton(sidebar.MenuButtonProps{
+				Href:    "#",
+				Tooltip: "Search",
+			}) {
+				@icon.Search(icon.Props{Class: "size-4"})
+				<span>Search</span>
+			}
+		}
+		@sidebar.MenuItem() {
+			@sidebar.MenuButton(sidebar.MenuButtonProps{
+				Href:    "#",
+				Tooltip: "Ask AI",
+			}) {
+				@icon.Sparkles(icon.Props{Class: "size-4"})
+				<span>Ask AI</span>
+			}
+		}
+		@sidebar.MenuItem() {
+			@sidebar.MenuButton(sidebar.MenuButtonProps{
+				Href:     "#",
+				IsActive: true,
+				Tooltip:  "Home",
+			}) {
+				@icon.House(icon.Props{Class: "size-4"})
+				<span>Home</span>
+			}
+		}
+		@sidebar.MenuItem() {
+			@sidebar.MenuButton(sidebar.MenuButtonProps{
+				Href:    "#",
+				Tooltip: "Inbox",
+			}) {
+				@icon.Inbox(icon.Props{Class: "size-4"})
+				<span>Inbox</span>
+				@sidebar.MenuBadge() {
+					10
+				}
+			}
+		}
+	}
+}
+
+templ Sidebar008SecondaryNav() {
+	@sidebar.Group() {
+		@sidebar.Menu() {
+			@sidebar.MenuItem() {
+				@sidebar.MenuButton(sidebar.MenuButtonProps{
+					Href:    "#",
+					Tooltip: "Calendar",
+				}) {
+					@icon.Calendar(icon.Props{Class: "size-4"})
+					<span>Calendar</span>
+				}
+			}
+			@sidebar.MenuItem() {
+				@sidebar.MenuButton(sidebar.MenuButtonProps{
+					Href:    "#",
+					Tooltip: "Settings",
+				}) {
+					@icon.Settings(icon.Props{Class: "size-4"})
+					<span>Settings</span>
+				}
+			}
+			@sidebar.MenuItem() {
+				@sidebar.MenuButton(sidebar.MenuButtonProps{
+					Href:    "#",
+					Tooltip: "Templates",
+				}) {
+					@icon.Blocks(icon.Props{Class: "size-4"})
+					<span>Templates</span>
+				}
+			}
+			@sidebar.MenuItem() {
+				@sidebar.MenuButton(sidebar.MenuButtonProps{
+					Href:    "#",
+					Tooltip: "Trash",
+				}) {
+					@icon.Trash2(icon.Props{Class: "size-4"})
+					<span>Trash</span>
+				}
+			}
+			@sidebar.MenuItem() {
+				@sidebar.MenuButton(sidebar.MenuButtonProps{
+					Href:    "#",
+					Tooltip: "Help",
+				}) {
+					@icon.CircleQuestionMark(icon.Props{Class: "size-4"})
+					<span>Help</span>
+				}
+			}
+		}
+	}
+}
+
+type Sidebar008Favorite struct {
+	Name  string
+	URL   string
+	Emoji string
+}
+
+templ Sidebar008Favorites() {
+	{{
+		favorites := []Sidebar008Favorite{
+			{Name: "Project Management & Task Tracking", URL: "#", Emoji: "📊"},
+			{Name: "Family Recipe Collection & Meal Planning", URL: "#", Emoji: "🍳"},
+			{Name: "Fitness Tracker & Workout Routines", URL: "#", Emoji: "💪"},
+			{Name: "Book Notes & Reading List", URL: "#", Emoji: "📚"},
+			{Name: "Sustainable Gardening Tips & Plant Care", URL: "#", Emoji: "🌱"},
+			{Name: "Language Learning Progress & Resources", URL: "#", Emoji: "🗣️"},
+			{Name: "Home Renovation Ideas & Budget Tracker", URL: "#", Emoji: "🏠"},
+			{Name: "Personal Finance & Investment Portfolio", URL: "#", Emoji: "💰"},
+			{Name: "Movie & TV Show Watchlist with Reviews", URL: "#", Emoji: "🎬"},
+			{Name: "Daily Habit Tracker & Goal Setting", URL: "#", Emoji: "✅"},
+		}
+	}}
+	@sidebar.Group() {
+		@sidebar.GroupLabel() {
+			Favorites
+		}
+		@sidebar.Menu() {
+			for _, fav := range favorites {
+				@sidebar.MenuItem() {
+					@sidebar.MenuButton(sidebar.MenuButtonProps{
+						Href:    fav.URL,
+						Tooltip: fav.Name,
+					}) {
+						<span>{ fav.Emoji }</span>
+						<span class="truncate">{ fav.Name }</span>
+					}
+				}
+			}
+		}
+	}
+}
+
+type Sidebar008Workspace struct {
+	Name  string
+	Emoji string
+	Pages []Sidebar008Page
+}
+
+type Sidebar008Page struct {
+	Name  string
+	URL   string
+	Emoji string
+}
+
+templ Sidebar008Workspaces() {
+	{{
+		workspaces := []Sidebar008Workspace{
+			{
+				Name:  "Personal Life Management",
+				Emoji: "🏠",
+				Pages: []Sidebar008Page{
+					{Name: "Daily Journal & Reflection", URL: "#", Emoji: "📔"},
+					{Name: "Health & Wellness Tracker", URL: "#", Emoji: "🍏"},
+					{Name: "Personal Growth & Learning Goals", URL: "#", Emoji: "🌟"},
+				},
+			},
+			{
+				Name:  "Professional Development",
+				Emoji: "💼",
+				Pages: []Sidebar008Page{
+					{Name: "Career Objectives & Milestones", URL: "#", Emoji: "🎯"},
+					{Name: "Skill Acquisition & Training Log", URL: "#", Emoji: "🧠"},
+					{Name: "Networking Contacts & Events", URL: "#", Emoji: "🤝"},
+				},
+			},
+			{
+				Name:  "Creative Projects",
+				Emoji: "🎨",
+				Pages: []Sidebar008Page{
+					{Name: "Writing Ideas & Story Outlines", URL: "#", Emoji: "✍️"},
+					{Name: "Art & Design Portfolio", URL: "#", Emoji: "🖼️"},
+					{Name: "Music Composition & Practice Log", URL: "#", Emoji: "🎵"},
+				},
+			},
+			{
+				Name:  "Home Management",
+				Emoji: "🏡",
+				Pages: []Sidebar008Page{
+					{Name: "Household Budget & Expense Tracking", URL: "#", Emoji: "💰"},
+					{Name: "Home Maintenance Schedule & Tasks", URL: "#", Emoji: "🔧"},
+					{Name: "Family Calendar & Event Planning", URL: "#", Emoji: "📅"},
+				},
+			},
+			{
+				Name:  "Travel & Adventure",
+				Emoji: "🧳",
+				Pages: []Sidebar008Page{
+					{Name: "Trip Planning & Itineraries", URL: "#", Emoji: "🗺️"},
+					{Name: "Travel Bucket List & Inspiration", URL: "#", Emoji: "🌎"},
+					{Name: "Travel Journal & Photo Gallery", URL: "#", Emoji: "📸"},
+				},
+			},
+		}
+	}}
+	@sidebar.Group() {
+		@sidebar.GroupLabel() {
+			Workspaces
+		}
+		for _, workspace := range workspaces {
+			@sidebar.Menu() {
+				@sidebar.MenuItem() {
+					<div class="text-xs font-medium text-muted-foreground mb-1 px-2">
+						<span>{ workspace.Emoji }</span>
+						<span class="ml-1">{ workspace.Name }</span>
+					</div>
+					@sidebar.MenuSub() {
+						for _, page := range workspace.Pages {
+							@sidebar.MenuSubItem() {
+								@sidebar.MenuSubButton(sidebar.MenuSubButtonProps{
+									Href: page.URL,
+								}) {
+									<span>{ page.Emoji }</span>
+									<span class="truncate">{ page.Name }</span>
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+templ Sidebar008UserNav() {
+	@dropdown.Dropdown() {
+		@dropdown.Trigger() {
+			@sidebar.Menu() {
+				@sidebar.MenuItem() {
+					@sidebar.MenuButton(sidebar.MenuButtonProps{Size: sidebar.MenuButtonSizeLg}) {
+						@avatar.Avatar(avatar.Props{Class: "size-8"}) {
+							@avatar.Image(avatar.ImageProps{Src: "https://avatars.githubusercontent.com/u/26936893?v=4"})
+							@avatar.Fallback() {
+								JD
+							}
+						}
+						<span>John Doe</span>
+					}
+				}
+			}
+		}
+		@dropdown.Content(dropdown.ContentProps{
+			Class: "w-56",
+		}) {
+			@dropdown.Label() {
+				My Account
+			}
+			@dropdown.Separator()
+			@dropdown.Item() {
+				@icon.User(icon.Props{Class: "mr-2 size-4"})
+				Profile
+			}
+			@dropdown.Item() {
+				@icon.Settings(icon.Props{Class: "mr-2 size-4"})
+				Settings
+			}
+			@dropdown.Separator()
+			@dropdown.Item() {
+				@icon.LogOut(icon.Props{Class: "mr-2 size-4"})
+				Log out
+			}
+		}
+	}
+}
+
+templ Sidebar008DatePicker() {
+	@sidebar.Group() {
+		@calendar.Calendar()
+	}
+}
+
+type Sidebar008CalendarItem struct {
+	Name  string
+	Color string
+}
+
+templ Sidebar008Calendars() {
+	{{
+		calendars := map[string][]Sidebar008CalendarItem{
+			"My Calendars": {
+				{Name: "Personal", Color: "bg-blue-500"},
+				{Name: "Work", Color: "bg-green-500"},
+				{Name: "Family", Color: "bg-purple-500"},
+			},
+			"Favorites": {
+				{Name: "Holidays", Color: "bg-red-500"},
+				{Name: "Birthdays", Color: "bg-pink-500"},
+			},
+			"Other": {
+				{Name: "Travel", Color: "bg-yellow-500"},
+				{Name: "Reminders", Color: "bg-orange-500"},
+				{Name: "Deadlines", Color: "bg-rose-500"},
+			},
+		}
+	}}
+	for groupName, items := range calendars {
+		@sidebar.Group() {
+			@sidebar.GroupLabel() {
+				{ groupName }
+			}
+			@sidebar.Menu() {
+				for _, item := range items {
+					@sidebar.MenuItem() {
+						<div class="flex items-center gap-2 px-2 py-1.5 text-sm hover:bg-sidebar-accent hover:text-sidebar-accent-foreground rounded-md">
+							@checkbox.Checkbox(checkbox.Props{
+								ID:      "calendar-" + item.Name,
+								Checked: item.Name == "Personal" || item.Name == "Work" || item.Name == "Holidays",
+							})
+							@label.Label(label.Props{
+								For:   "calendar-" + item.Name,
+								Class: "flex-1",
+							}) {
+								{ item.Name }
+							}
+							<div class={ "size-3 rounded-full", item.Color }></div>
+						</div>
+					}
+				}
+			}
+		}
+	}
+}

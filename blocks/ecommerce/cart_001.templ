@@ -1,0 +1,151 @@
+package ecommerce
+
+import (
+	"fmt"
+	"github.com/templui/templui/components/icon"
+	"github.com/templui/templui/components/button"
+	"github.com/templui/templui/components/separator"
+	"github.com/templui/templui/components/sheet"
+)
+
+// Cart001 - Cart Drawer
+templ Cart001() {
+	<div class="flex items-center justify-center min-h-screen p-6">
+		@sheet.Sheet(sheet.Props{
+			Side: sheet.SideRight,
+		}) {
+			@sheet.Trigger() {
+				@button.Button() {
+					@icon.ShoppingCart(icon.Props{Class: "size-4 mr-2"})
+					Open Cart (3 items)
+				}
+			}
+			@sheet.Content(sheet.ContentProps{
+				HideCloseButton: true,
+			}) {
+				@sheet.Header() {
+					@sheet.Title() {
+						Shopping Cart
+					}
+					@sheet.Description() {
+						3 items in your cart
+					}
+				}
+				<div class="flex-1 overflow-y-auto p-4">
+					@Cart001Items()
+				</div>
+				@sheet.Footer() {
+					@Cart001Summary()
+				}
+			}
+		}
+	</div>
+}
+
+templ Cart001Items() {
+	<div class="space-y-4">
+		@Cart001CartItem(
+			"Wireless Headphones",
+			"Black",
+			"$199",
+			1,
+			"/assets/img/placeholder.svg",
+		)
+		@separator.Separator()
+		@Cart001CartItem(
+			"Smart Watch",
+			"Silver",
+			"$299",
+			1,
+			"/assets/img/placeholder.svg",
+		)
+		@separator.Separator()
+		@Cart001CartItem(
+			"Laptop Stand",
+			"Gray",
+			"$59",
+			2,
+			"/assets/img/placeholder.svg",
+		)
+	</div>
+}
+
+templ Cart001CartItem(name string, variant string, price string, quantity int, imageUrl string) {
+	<div class="flex gap-3">
+		<div class="w-20 h-20 rounded-lg overflow-hidden bg-muted flex-shrink-0">
+			<img
+				src={ imageUrl }
+				alt={ name }
+				class="w-full h-full object-cover"
+			/>
+		</div>
+		<div class="flex-1 min-w-0">
+			<h4 class="font-medium line-clamp-1">{ name }</h4>
+			<p class="text-sm text-muted-foreground">{ variant }</p>
+			<div class="flex items-center justify-between mt-2">
+				<span class="font-medium">{ price }</span>
+				@Cart001QuantityControls(quantity)
+			</div>
+		</div>
+		<button class="text-muted-foreground hover:text-foreground">
+			@icon.X(icon.Props{Class: "size-4"})
+		</button>
+	</div>
+}
+
+templ Cart001QuantityControls(quantity int) {
+	<div class="flex items-center gap-1">
+		@button.Button(button.Props{
+			Variant: button.VariantOutline,
+			Size:    button.SizeIcon,
+			Class:   "h-7 w-7",
+		}) {
+			@icon.Minus(icon.Props{Class: "size-3"})
+		}
+		<span class="w-8 text-center text-sm">{ fmt.Sprintf("%d", quantity) }</span>
+		@button.Button(button.Props{
+			Variant: button.VariantOutline,
+			Size:    button.SizeIcon,
+			Class:   "h-7 w-7",
+		}) {
+			@icon.Plus(icon.Props{Class: "size-3"})
+		}
+	</div>
+}
+
+templ Cart001Summary() {
+	<div class="space-y-4">
+		@separator.Separator()
+		<div class="space-y-2">
+			@Cart001SummaryRow("Subtotal", "$616.00", false)
+			@Cart001SummaryRow("Shipping", "Free", false)
+			@Cart001SummaryRow("Tax", "$61.60", false)
+			@separator.Separator()
+			@Cart001SummaryRow("Total", "$677.60", true)
+		</div>
+		<div class="space-y-2">
+			@button.Button(button.Props{
+				Class: "w-full",
+			}) {
+				Checkout
+			}
+			@button.Button(button.Props{
+				Variant: button.VariantOutline,
+				Class:   "w-full",
+			}) {
+				Continue Shopping
+			}
+		</div>
+	</div>
+}
+
+templ Cart001SummaryRow(label string, value string, isTotal bool) {
+	<div
+		class={ templ.KV("flex justify-between", true),
+		templ.KV("text-sm", !isTotal),
+		templ.KV("font-medium", isTotal) }
+	>
+		<span>{ label }</span>
+		<span>{ value }</span>
+	</div>
+}

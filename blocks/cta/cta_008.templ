@@ -1,0 +1,52 @@
+package cta
+
+import (
+	"github.com/templui/templui/components/icon"
+	"github.com/templui/templui/components/badge"
+	"github.com/templui/templui/components/button"
+)
+
+templ CTA008() {
+	<section class="px-6 md:px-10 py-16 md:py-24">
+		<div class="mx-auto max-w-4xl text-center">
+			@CTA008Badge()
+			@CTA008Content()
+			@CTA008Actions()
+		</div>
+	</section>
+}
+
+templ CTA008Badge() {
+	<div class="mb-6">
+		@badge.Badge(badge.Props{
+			Variant: badge.VariantSecondary,
+		}) {
+			<span class="flex items-center gap-2">
+				@icon.Sparkles(icon.Props{Class: "size-3.5"})
+				Limited time offer
+			</span>
+		}
+	</div>
+}
+
+templ CTA008Content() {
+	<h2 class="mb-4 text-3xl md:text-4xl font-bold tracking-tight">
+		Simple. Powerful. Yours.
+	</h2>
+	<p class="mb-8 text-lg text-muted-foreground">
+		Everything you need to succeed, nothing you don't.
+	</p>
+}
+
+templ CTA008Actions() {
+	<div class="flex flex-col sm:flex-row gap-4 justify-center">
+		@button.Button() {
+			Get started
+		}
+		@button.Button(button.Props{
+			Variant: button.VariantGhost,
+		}) {
+			Learn more
+		}
+	</div>
+}
