@@ -2,6 +2,16 @@
 
 Public product updates for goilerplate.
 
+## 🔥 v2.1.0 (2026-05-29). AI-ready out of the box.
+
+Open the boilerplate in Claude Code, Cursor, or any AI coding tool and your agent is productive from minute one.
+
+- New `boilerplate/AGENTS.md`: a lean project map that teaches your AI agent the stack, the layered architecture, the golden path for adding a feature, goose migrations, config, and where to find everything in the code. It points to the code instead of duplicating it, so it stays token-light and never drifts.
+- A second AGENTS.md ships with the block library, so agents know how to use the 222+ blocks too.
+- The full developer docs now ship inside the boilerplate, so your agent (and you) have them offline.
+- Custom rules block at the top of AGENTS.md: add your own conventions once, and they survive every future update through a clean git merge.
+- Works with any LLM. No tool lock-in.
+
 ## 🚀 v2.0.0 (2026-05-22). goilerplate, unified.
 
 templUI Pro and goilerplate are now one product: goilerplate.
