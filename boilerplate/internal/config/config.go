@@ -70,6 +70,11 @@ type Config struct {
 	// Observability (optional)
 	SentryDSN string
 
+	// Logging (optional)
+	LogLevel  string // debug | info | warn | error (empty = debug in dev, info in prod)
+	LogFormat string // pretty (colored, for humans) | json (for log tools)
+	LogHTTP   bool   // HTTP request logging on/off
+
 	// Storage (S3-compatible: Cloudflare R2, AWS S3, DigitalOcean Spaces, Backblaze B2, etc.)
 	S3Region               string
 	S3Bucket               string
@@ -145,6 +150,11 @@ func Load() *Config {
 
 		// Observability
 		SentryDSN: envString("SENTRY_DSN", ""),
+
+		// Logging
+		LogLevel:  envString("LOG_LEVEL", ""),
+		LogFormat: envString("LOG_FORMAT", "pretty"),
+		LogHTTP:   envBool("LOG_HTTP", true),
 
 		// Storage (S3-compatible - required for avatar uploads)
 		S3Region:               envRequired("S3_REGION"),

@@ -13,7 +13,12 @@ import (
 func main() {
 	cfg := config.Load()
 
-	logger.Init(cfg.IsDevelopment(), cfg.SentryDSN)
+	logger.Init(logger.Options{
+		Level:     cfg.LogLevel,
+		Format:    cfg.LogFormat,
+		IsDev:     cfg.IsDevelopment(),
+		SentryDSN: cfg.SentryDSN,
+	})
 
 	app, err := app.New(cfg)
 	if err != nil {

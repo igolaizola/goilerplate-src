@@ -29,42 +29,47 @@ func (rw *responseWriter) Write(b []byte) (int, error) {
 	return rw.ResponseWriter.Write(b)
 }
 
-// Paths to skip logging (static assets, etc.)
+// Static asset paths are never logged (they would bury real requests).
 var skipLoggingPaths = []string{
 	"/assets/",
+	"/templui/", // embedded templUI component scripts (/templui/js/*.min.js)
 	"/uploads/",
 	"/favicon.ico",
 }
 
-// RequestLogging logs HTTP requests with method, path, status, and duration
-// Skips logging for paths defined in skipLoggingPaths
-func RequestLogging(next http.Handler) http.Handler {
-	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		// Skip logging for configured paths
-		for _, prefix := range skipLoggingPaths {
-			if strings.HasPrefix(r.URL.Path, prefix) {
-				next.ServeHTTP(w, r)
-				return
+// RequestLogging returns middleware that logs each HTTP request (method, path,
+// status, duration). Static assets are always skipped. When enabled is false
+// it is a no-op pass-through (e.g. when a reverse proxy already logs requests).
+func RequestLogging(enabled bool) func(http.Handler) http.Handler {
+	return func(next http.Handler) http.Handler {
+		if !enabled {
+			return next
+		}
+		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			for _, prefix := range skipLoggingPaths {
+				if strings.HasPrefix(r.URL.Path, prefix) {
+					next.ServeHTTP(w, r)
+					return
+				}
 			}
-		}
 
-		start := time.Now()
+			start := time.Now()
 
-		rw := &responseWriter{
-			ResponseWriter: w,
-			statusCode:     http.StatusOK,
-			written:        false,
-		}
+			rw := &responseWriter{
+				ResponseWriter: w,
+				statusCode:     http.StatusOK,
+				written:        false,
+			}
 
-		next.ServeHTTP(rw, r)
+			next.ServeHTTP(rw, r)
 
-		duration := time.Since(start)
-		slog.Info("http request",
-			"method", r.Method,
-			"path", r.URL.Path,
-			"status", rw.statusCode,
-			"duration_ms", duration.Milliseconds(),
-			"remote_addr", getClientIP(r),
-		)
-	})
+			slog.Info("http request",
+				"method", r.Method,
+				"path", r.URL.Path,
+				"status", rw.statusCode,
+				"duration_ms", time.Since(start).Milliseconds(),
+				"remote_addr", getClientIP(r),
+			)
+		})
+	}
 }

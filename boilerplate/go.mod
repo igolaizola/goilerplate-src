@@ -14,6 +14,8 @@ require (
 	github.com/jackc/pgx/v5 v5.7.6
 	github.com/jmoiron/sqlx v1.4.0
 	github.com/joho/godotenv v1.5.1
+	github.com/lmittmann/tint v1.1.3
+	github.com/mattn/go-isatty v0.0.20
 	github.com/polarsource/polar-go v0.11.1
 	github.com/pressly/goose/v3 v3.26.0
 	github.com/resend/resend-go/v2 v2.27.1-0.20251019011045-efb2a5f3daa7
@@ -21,7 +23,7 @@ require (
 	github.com/samber/slog-sentry/v2 v2.9.3
 	github.com/standard-webhooks/standard-webhooks/libraries v0.0.0-20250711233419-a173a6c0125c
 	github.com/stripe/stripe-go/v85 v85.1.0
-	github.com/templui/templui v1.9.3
+	github.com/templui/templui v1.12.0
 	github.com/yuin/goldmark v1.7.13
 	go.abhg.dev/goldmark/frontmatter v0.2.0
 	golang.org/x/crypto v0.42.0
@@ -60,7 +62,6 @@ require (
 	github.com/jackc/puddle/v2 v2.2.2 // indirect
 	github.com/kr/text v0.2.0 // indirect
 	github.com/mattn/go-colorable v0.1.14 // indirect
-	github.com/mattn/go-isatty v0.0.20 // indirect
 	github.com/mfridman/interpolate v0.0.2 // indirect
 	github.com/natefinch/atomic v1.0.1 // indirect
 	github.com/ncruces/go-strftime v0.1.9 // indirect

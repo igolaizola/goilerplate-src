@@ -151,7 +151,7 @@ func SetupRoutes(app *app.App) http.Handler {
 		middleware.Config(app.Cfg), // Config must be first (needed by SecurityHeaders for S3 endpoint)
 		middleware.NonceMiddleware, // Generate CSP nonce for each request (must be before SecurityHeaders)
 		middleware.SecurityHeaders, // Security headers for all responses (XSS, clickjacking, etc.)
-		middleware.RequestLogging,
+		middleware.RequestLogging(app.Cfg.LogHTTP),
 		middleware.CSRFProtection, // CSRF protection for all state-changing requests
 		middleware.AuthMiddleware(app.AuthService, app.UserService, app.ProfileService, app.SubscriptionService),
 		middleware.WithURLPath,

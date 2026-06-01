@@ -2,6 +2,18 @@
 
 Public product updates for goilerplate.
 
+## 🔥 v2.2.0 (2026-06-01). Logs you can actually read.
+
+Configurable logging that is pretty and colored in development, structured JSON in production, and driven entirely from `.env` with no code changes.
+
+- Colored, human-readable console logs in development. Color drops off automatically when output is not a terminal.
+- `LOG_LEVEL` (debug, info, warn, error) is now decoupled from `APP_ENV`, so you can turn up verbosity without flipping to dev mode. Empty defaults to debug in dev, info in production.
+- `LOG_FORMAT` (pretty or json) lets you switch to structured JSON when a tool scrapes your stdout. Defaults to pretty.
+- `LOG_HTTP` toggles HTTP request logging on or off, handy when your reverse proxy already logs requests.
+- Sentry stays a separate, format-independent handler, so pretty console logs and Sentry error reporting run side by side.
+- Static asset requests (`/assets`, `/templui`, `/uploads`, favicon) are always skipped so they never bury real traffic.
+- Updated the default UI stack to templUI v1.12.0.
+
 ## 🔥 v2.1.0 (2026-05-29). AI-ready out of the box.
 
 Open the boilerplate in Claude Code, Cursor, or any AI coding tool and your agent is productive from minute one.

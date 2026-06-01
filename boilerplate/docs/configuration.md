@@ -85,7 +85,14 @@ GOOGLE_ANALYTICS_ID=
 
 # Error Tracking (optional)
 SENTRY_DSN=
+
+# Logging (optional)
+LOG_LEVEL=                           # debug | info | warn | error (empty = debug in dev, info in prod)
+LOG_FORMAT=pretty                    # pretty (colored, for humans) | json (for log tools)
+LOG_HTTP=true                        # HTTP request logging on/off
 ```
+
+See [Logging & Observability](/docs/features/logging) for the full breakdown of formats and switches.
 
 ## The Sanitized Config Pattern
 
