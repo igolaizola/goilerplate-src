@@ -1,0 +1,18 @@
+package layouts
+
+import (
+	"github.com/igolaizola/goilerplate/internal/brand"
+	"github.com/igolaizola/goilerplate/internal/ctxkeys"
+	"github.com/igolaizola/goilerplate/internal/ui/components/icon"
+	"github.com/igolaizola/goilerplate/internal/ui/components/sidebar"
+)
+
+templ AppSidebarIdentity() {
+	@sidebar.MenuButton(sidebar.MenuButtonProps{Size: sidebar.MenuButtonSizeLg, Href: ctxkeys.AppBasePath(ctx) + "/dashboard"}) {
+		@icon.LayoutDashboard()
+		<div class="flex flex-col">
+			<span class="text-sm font-bold">{ brand.Name }</span>
+			<span class="text-xs text-muted-foreground">Application</span>
+		</div>
+	}
+}
