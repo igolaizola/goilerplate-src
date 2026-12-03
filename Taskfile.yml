@@ -1,0 +1,13 @@
+version: "3"
+
+tasks:
+  dev:
+    desc: Start the API server. Restart it after code changes.
+    vars:
+      APP_PORT:
+        sh: go run ./cmd/devport {{if .APP_PORT}}-port '{{.APP_PORT}}'{{else}}-start 8090{{end}}
+    env:
+      PORT: '{{.APP_PORT}}'
+    cmds:
+      - 'echo "API: http://localhost:{{.APP_PORT}}/api/v1"'
+      - go run ./cmd/server
