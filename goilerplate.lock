@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "template_version": "v4.1.0",
+  "config": {
+    "project_name": "My App",
+    "module_path": "github.com/igolaizola/goilerplate",
+    "framework": "htmx",
+    "database": "postgres",
+    "payment": "stripe",
+    "mail": "resend",
+    "workspaces": false,
+    "oauth": [
+      "google",
+      "github"
+    ],
+    "storage": true,
+    "content": [
+      "blog",
+      "docs"
+    ],
+    "api": true,
+    "mcp": true
+  }
+}
