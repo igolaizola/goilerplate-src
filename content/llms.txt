@@ -1,0 +1,11 @@
+# My App
+
+> My App is a server-rendered product built with Go, templ, Datastar 1.0, Tailwind CSS, and PostgreSQL, with a JSON API and an MCP server for AI agents.
+
+## Public pages
+
+- [Home](/): Product overview and primary actions.
+- [Sign in](/auth): Account access.
+- [Blog](/blog): Product articles and updates.
+- [Privacy](/legal/privacy): Privacy policy.
+- [Terms](/legal/terms): Terms of service.
