@@ -1,0 +1,17 @@
+package layouts
+
+import (
+	"github.com/igolaizola/goilerplate/internal/ctxkeys"
+	"github.com/igolaizola/goilerplate/internal/ui/components/icon"
+	"github.com/igolaizola/goilerplate/internal/ui/components/sidebar"
+)
+
+templ AppSidebarNavigation() {
+	{{ basePath := ctxkeys.AppBasePath(ctx) }}
+	@sidebar.MenuItem() {
+		@sidebar.MenuButton(sidebar.MenuButtonProps{Href: basePath + "/dashboard", IsActive: ctxkeys.URLPath(ctx) == basePath+"/dashboard"}) {
+			@icon.House(icon.Props{Class: "size-4"})
+			<span>Dashboard</span>
+		}
+	}
+}
