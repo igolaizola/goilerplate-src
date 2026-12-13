@@ -51,6 +51,7 @@ type Config struct {
 	// Email
 	EmailFrom        string
 	ResendAPIKey     string
+	ResendBaseURL    string
 	ResendAudienceID string
 	// Payment, Polar
 	PolarAPIKey                     string
@@ -126,6 +127,7 @@ func Load() (*Config, error) {
 
 		EmailFrom:                       r.string("EMAIL_FROM", "noreply@example.com"),
 		ResendAPIKey:                    r.string("RESEND_API_KEY", ""),
+		ResendBaseURL:                   r.string("RESEND_BASE_URL", ""),
 		ResendAudienceID:                r.string("RESEND_AUDIENCE_ID", ""),
 		PolarAPIKey:                     r.string("POLAR_API_KEY", ""),
 		PolarWebhookSecret:              r.string("POLAR_WEBHOOK_SECRET", ""),
