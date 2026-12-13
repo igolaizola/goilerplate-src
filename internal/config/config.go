@@ -51,6 +51,7 @@ type Config struct {
 	// Email
 	EmailFrom        string
 	ResendAPIKey     string
+	ResendBaseURL    string
 	ResendAudienceID string
 	// Payment, Creem
 	CreemAPIKey                     string
@@ -125,6 +126,7 @@ func Load() (*Config, error) {
 
 		EmailFrom:                       r.string("EMAIL_FROM", "noreply@example.com"),
 		ResendAPIKey:                    r.string("RESEND_API_KEY", ""),
+		ResendBaseURL:                   r.string("RESEND_BASE_URL", ""),
 		ResendAudienceID:                r.string("RESEND_AUDIENCE_ID", ""),
 		CreemAPIKey:                     r.string("CREEM_API_KEY", ""),
 		CreemWebhookSecret:              r.string("CREEM_WEBHOOK_SECRET", ""),
